@@ -145,7 +145,7 @@ screens.next = view => {
     ${mode === 'now' && !s.trips.some(t => dn(t.date) >= now) ? `<li data-k="travel"><button class="paper gold stay" ${opens('trip')}><span class="what">Travel<small>Plan a trip and each check sets some aside</small></span>${plus}</button></li>` : ''}</ul>
   ${stays(c, mode)}
   <div class="own last">${lace}${done?.ask ? '' : '<i class="engrave medal" aria-hidden="true"></i>'}
-    ${c.short ? `<div class="prize"><span><b>Short by</b>This check doesn’t cover all its bills and minimums. The rest comes out of the next one.</span>${hero(usd(c.short))}</div>`
+    ${c.short ? `<div class="prize short"><span><b>Short by</b>This check doesn’t cover all its bills and minimums. The rest comes out of the next one.</span>${hero(usd(c.short))}</div>`
       : done?.ask ? '' : `<${Prize} class="prize" ${Prize === 'button' ? opens('min') : ''}><span><b>Left to spend${Prize === 'button' ? chev : ''}</b>${mode === 'now' && extra > 0 && bigger(s, c).spare ? `Everyday things until ${day(c.until)}, and the extra ${usd(extra)}` : `${days > 0 ? `About ${usd(Math.floor(c.spend / days / 100) * 100)} a day for everyday things` : 'For everyday things'} until ${day(c.until)}`}</span>${hero(usd(c.spend))}</${Prize}>`}
     ${mode === 'now' ? `<button class="go" ${act('finish', `data-id="${c.id}"`)}>${!left.length ? 'Done with this check' : any ? 'I’ve moved the rest' : 'I’ve moved the money'}</button>`
       : mode === 'done' ? `<button class="go" ${act('pick', `data-id="${next.id}"`)}>See the ${day(next.date)} check</button>${gone.length ? '' : `<button class="go plain" ${act('reopen', `data-id="${c.id}"`)}>${done?.ask ? 'Open it again' : 'Undo, I haven’t moved it all'}</button>`}`
